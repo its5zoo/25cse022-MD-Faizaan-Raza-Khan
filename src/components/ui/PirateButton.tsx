@@ -1,4 +1,10 @@
-import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
+import {
+  useRef,
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { ArrowRight } from 'lucide-react';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
@@ -46,12 +52,12 @@ export function PirateButton({
   };
 
   const baseStyles =
-    'group relative inline-flex items-center justify-center font-condensed text-sm md:text-[15px] font-semibold uppercase tracking-[0.2em] transition-all duration-200 ease-out cursor-pointer select-none active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-[#E1C38D] focus-visible:outline-offset-3';
+    'group relative inline-flex items-center justify-center font-condensed text-sm md:text-[15px] font-bold uppercase tracking-[0.16em] transition-all duration-200 ease-out cursor-pointer select-none active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-[#F3C652] focus-visible:outline-offset-3';
 
   if (variant === 'secondary') {
-    const secondaryOuter = `${baseStyles} btn-bevel bg-[#C8A46B]/70 p-[1px] hover:bg-[#E1C38D] ${className}`;
+    const secondaryOuter = `${baseStyles} btn-bevel bg-[#E2AA28]/75 p-[1px] hover:bg-[#FFFFFF] ${className}`;
     const innerContent = (
-      <span className="btn-bevel relative flex w-full items-center justify-center gap-3 overflow-hidden bg-[#0D1519] px-7 py-3.5 text-[#EAE3D6] transition-colors duration-250 group-hover:bg-[#102A30] group-hover:text-[#E1C38D]">
+      <span className="btn-bevel relative flex w-full items-center justify-center gap-3 overflow-hidden bg-[#0A0F12]/95 px-7 py-3.5 text-[#F2EDE4] transition-colors duration-300 group-hover:bg-[#F7F4EE] group-hover:text-[#080B0C]">
         <span className="relative z-10">{children}</span>
         {showArrow && (
           <ArrowRight
@@ -94,9 +100,9 @@ export function PirateButton({
 
   const variantStyles: Record<'primary' | 'ghost', string> = {
     primary:
-      'gap-3 btn-bevel btn-metallic-sweep overflow-hidden bg-gradient-to-b from-[#D8B478] to-[#B79156] text-[#080B0C] px-7 py-3.5 hover:from-[#E7CB97] hover:to-[#C8A46B] shadow-[0_12px_30px_rgba(200,164,107,0.22)]',
+      'gap-3 btn-bevel btn-metallic-sweep overflow-hidden bg-gradient-to-b from-[#F0BA34] to-[#D4971B] text-[#080B0C] px-8 py-3.5 hover:from-[#FFFFFF] hover:to-[#F3EFE6] shadow-[0_12px_30px_rgba(226,170,40,0.28)]',
     ghost:
-      'gap-2.5 text-[#C8A46B] hover:text-[#E1C38D] py-1.5 border-b border-[#C8A46B]/35 hover:border-[#E1C38D]',
+      'gap-2.5 text-[#E2AA28] hover:text-[#FFFFFF] py-1.5 border-b border-[#E2AA28]/40 hover:border-[#FFFFFF]',
   };
 
   const combined = `${baseStyles} ${variantStyles[variant]} ${className}`;

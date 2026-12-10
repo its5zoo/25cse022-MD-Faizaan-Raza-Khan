@@ -74,31 +74,31 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
   return (
     <section
       id="events"
-      className="relative overflow-hidden bg-[#080B0C] py-20 lg:py-28 border-t border-[#C8A46B]/20"
+      className="relative overflow-hidden bg-[#080B0C] py-20 lg:py-28 border-t border-[#E2AA28]/20"
     >
-      {/* Subtle Fleet Atmospheric Backdrop */}
+      {/* Subtle Fleet Atmospheric Backdrop with Parallax */}
       <div className="pointer-events-none absolute inset-0 z-0 opacity-[0.16]">
         <img
           src="/assets/images/generated/community-fleet.webp"
           alt=""
-          className="h-full w-full object-cover object-center"
+          className="parallax-media h-full w-full object-cover object-center"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#080B0C] via-[#080B0C]/70 to-[#080B0C]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-5 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-5 lg:px-8">
         {/* PART A — Latest from the Crew Carousel */}
         <div className="reveal-block flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <CompassDivider label="DISPATCHES & CHRONICLES" className="mb-4 max-w-xs" />
             <h2
-              className="font-display font-bold uppercase tracking-[0.05em] text-[#EAE3D6]"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}
+              className="font-condensed font-bold uppercase tracking-[0.04em] text-[#FFFFFF]"
+              style={{ fontSize: 'clamp(2.15rem, 4.2vw, 3.6rem)' }}
             >
               LATEST FROM THE CREW
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#A6AFAD] sm:text-base">
+            <p className="mt-2 max-w-2xl font-body text-sm text-[#B3BCB9] sm:text-base">
               Authentic moments from Innotech Recruitment 2026 and club technical sessions, paired
               with clearly labeled concept workshop tracks.
             </p>
@@ -110,7 +110,7 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
               onClick={goPrev}
               disabled={safeIndex === 0}
               aria-label="Previous dispatches"
-              className="flex h-11 w-11 items-center justify-center border border-[#C8A46B]/40 bg-[#0D1519] text-[#EAE3D6] transition-colors hover:border-[#E1C38D] hover:text-[#E1C38D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center border border-[#E2AA28]/45 bg-[#0D1519] text-[#F2EDE4] transition-colors hover:border-[#FFFFFF] hover:bg-[#F7F4EE] hover:text-[#080B0C] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -119,7 +119,7 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
               onClick={goNext}
               disabled={safeIndex >= maxStartIndex}
               aria-label="Next dispatches"
-              className="flex h-11 w-11 items-center justify-center border border-[#C8A46B]/40 bg-[#0D1519] text-[#EAE3D6] transition-colors hover:border-[#E1C38D] hover:text-[#E1C38D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center border border-[#E2AA28]/45 bg-[#0D1519] text-[#F2EDE4] transition-colors hover:border-[#FFFFFF] hover:bg-[#F7F4EE] hover:text-[#080B0C] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -130,7 +130,7 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
         <div
           role="tablist"
           aria-label="Filter dispatches by category"
-          className="reveal-block mt-8 flex flex-wrap gap-2 border-b border-[#C8A46B]/15 pb-5"
+          className="reveal-block mt-8 flex flex-wrap gap-2 border-b border-white/15 pb-5"
         >
           {CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -144,10 +144,10 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                   setSelectedCategory(category);
                   setPageIndex(0);
                 }}
-                className={`px-4 py-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-200 cursor-pointer border ${
+                className={`px-4 py-2 font-condensed text-xs font-bold uppercase tracking-[0.16em] transition-all duration-250 cursor-pointer border ${
                   active
-                    ? 'border-[#C8A46B] bg-[#C8A46B] text-[#080B0C]'
-                    : 'border-[#C8A46B]/22 bg-[#0D1519]/90 text-[#A6AFAD] hover:border-[#C8A46B]/60 hover:text-[#EAE3D6]'
+                    ? 'border-[#E2AA28] bg-[#E2AA28] text-[#080B0C]'
+                    : 'border-white/20 bg-[#0D1519]/90 text-[#B3BCB9] hover:border-[#FFFFFF] hover:bg-[#F7F4EE] hover:text-[#080B0C]'
                 }`}
               >
                 {category}
@@ -156,9 +156,9 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
           })}
         </div>
 
-        {/* Carousel Cards Grid — Pure Unobstructed Photography + Engraved Metadata */}
+        {/* Carousel Cards Grid — Smooth White Inversion Hover */}
         <div
-          className="reveal-block mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="stagger-grid mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
           }}
@@ -173,9 +173,8 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="group brass-frame flex flex-col border border-[#C8A46B]/25 bg-[#0D1519] transition-colors duration-300 hover:border-[#C8A46B]/75"
+              className="stagger-card card-invert group brass-frame flex flex-col border border-[#E2AA28]/25"
             >
-              {/* Pure Uncluttered 16:10 Frame */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080B0C]">
                 <img
                   src={item.image}
@@ -183,37 +182,38 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1519]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1519]/75 via-transparent to-transparent transition-opacity duration-300 group-hover:opacity-40" />
               </div>
 
-              {/* Editorial Card Copy */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 font-condensed text-[11px] font-semibold uppercase tracking-[0.2em]">
-                    <span className="text-[#E1C38D]">{item.category}</span>
-                    <span className="text-[#C8A46B]/40" aria-hidden="true">
+                  <div className="flex flex-wrap items-center gap-2 font-condensed text-xs font-bold uppercase tracking-[0.16em]">
+                    <span className="invert-accent text-[#E2AA28]">{item.category}</span>
+                    <span className="invert-muted text-white/30" aria-hidden="true">
                       •
                     </span>
-                    <span className="text-[#65B9B3]">{item.statusBadge}</span>
+                    <span className="invert-muted text-[#65B9B3]">{item.statusBadge}</span>
                   </div>
-                  <p className="mt-1.5 font-condensed text-xs tracking-[0.18em] uppercase text-[#A6AFAD]">
+                  <p className="invert-muted mt-1.5 font-condensed text-xs tracking-[0.16em] uppercase text-[#B3BCB9]">
                     {item.dateLabel}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-bold uppercase leading-snug tracking-[0.03em] text-[#EAE3D6] transition-colors group-hover:text-[#E1C38D]">
+                  <h3 className="invert-title mt-2 font-condensed text-2xl font-bold uppercase leading-[1.08] tracking-[0.03em] text-[#FFFFFF]">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A6AFAD]">{item.excerpt}</p>
+                  <p className="invert-muted mt-3 font-body text-sm leading-relaxed text-[#B3BCB9]">
+                    {item.excerpt}
+                  </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#C8A46B]/15 pt-4">
+                <div className="invert-divider mt-6 border-t border-white/15 pt-4">
                   <button
                     type="button"
                     onClick={() => setActiveItem(item)}
-                    className="inline-flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-[0.22em] text-[#C8A46B] transition-colors hover:text-[#E1C38D] cursor-pointer"
+                    className="invert-accent inline-flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-[#E2AA28] cursor-pointer"
                   >
                     Read Dispatch
                     <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5"
                       aria-hidden="true"
                     />
                   </button>
@@ -234,8 +234,8 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                 onClick={() => setPageIndex(idx)}
                 className={`h-2 transition-all duration-300 cursor-pointer ${
                   idx === safeIndex
-                    ? 'w-8 bg-[#C8A46B]'
-                    : 'w-2.5 bg-[#C8A46B]/30 hover:bg-[#C8A46B]/65'
+                    ? 'w-9 bg-[#E2AA28]'
+                    : 'w-2.5 bg-white/30 hover:bg-[#FFFFFF]'
                 }`}
               />
             ))}
@@ -243,32 +243,30 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
         )}
 
         {/* PART B — Community Gallery & Shipyard Activity Tracks */}
-        <div id="community" className="mt-24 border-t border-[#C8A46B]/20 pt-20">
+        <div id="community" className="mt-24 border-t border-white/15 pt-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Left: Authentic Recruitment 2026 Gallery */}
+            {/* Left: Authentic Recruitment 2026 Gallery with Smooth White Card Hover */}
             <div className="reveal-block lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.26em] text-[#65B9B3]">
-                    <Users className="h-3.5 w-3.5 text-[#C8A46B]" aria-hidden="true" />
-                    COMMUNITY &amp; OFFICIAL ARCHIVE
-                  </p>
-                  <h2
-                    className="font-display font-bold uppercase leading-[1.06] tracking-[0.04em] text-[#EAE3D6]"
-                    style={{ fontSize: 'clamp(2rem, 3.8vw, 3.25rem)' }}
-                  >
-                    NO CREW <span className="text-[#E1C38D]">SAILS ALONE.</span>
-                  </h2>
-                </div>
+              <div>
+                <p className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-[0.22em] text-[#65B9B3]">
+                  <Users className="h-3.5 w-3.5 text-[#E2AA28]" aria-hidden="true" />
+                  COMMUNITY &amp; OFFICIAL ARCHIVE
+                </p>
+                <h2
+                  className="font-condensed font-bold uppercase leading-[1.02] tracking-[0.03em] text-[#FFFFFF]"
+                  style={{ fontSize: 'clamp(2.15rem, 4vw, 3.45rem)' }}
+                >
+                  NO CREW <span className="text-[#E2AA28]">SAILS ALONE.</span>
+                </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="stagger-grid grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {CLUB_GALLERY.map((photo) => (
                   <button
                     key={photo.id}
                     type="button"
                     onClick={() => setLightboxPhoto(photo)}
-                    className="group brass-frame relative overflow-hidden border border-[#C8A46B]/28 bg-[#0D1519] text-left transition-colors duration-300 hover:border-[#E1C38D] cursor-pointer"
+                    className="stagger-card card-invert group brass-frame relative overflow-hidden border border-[#E2AA28]/28 text-left cursor-pointer"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden">
                       <img
@@ -278,22 +276,22 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                         loading="lazy"
                       />
                       <div
-                        className="absolute inset-0"
+                        className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-45"
                         style={{
                           background:
-                            'linear-gradient(180deg, transparent 45%, rgba(8,11,12,0.88) 100%)',
+                            'linear-gradient(180deg, transparent 45%, rgba(8,11,12,0.85) 100%)',
                         }}
                       />
-                      <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center border border-[#C8A46B]/50 bg-[#080B0C]/85 text-[#E1C38D] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center border border-white/40 bg-[#080B0C]/85 text-[#FFFFFF] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                         <Eye className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
 
                     <div className="p-4">
-                      <h3 className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#EAE3D6] group-hover:text-[#E1C38D]">
+                      <h3 className="invert-title font-condensed text-lg font-bold uppercase tracking-[0.04em] text-[#FFFFFF]">
                         {photo.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#A6AFAD]">
+                      <p className="invert-muted mt-1 font-body text-xs leading-relaxed text-[#B3BCB9]">
                         {photo.caption}
                       </p>
                     </div>
@@ -302,19 +300,19 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
               </div>
             </div>
 
-            {/* Right: Engraved 4-Track Shipyard Activities Ledger (Distinct Editorial Layout) */}
+            {/* Right: Engraved 4-Track Shipyard Activities Ledger (White Inversion Hover) */}
             <div className="reveal-block lg:col-span-5 space-y-6">
               <div>
-                <p className="font-condensed text-xs font-semibold uppercase tracking-[0.26em] text-[#C8A46B]">
+                <p className="font-condensed text-xs font-bold uppercase tracking-[0.22em] text-[#E2AA28]">
                   SHIPYARD ACTIVITIES
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#A6AFAD] sm:text-base">
+                <p className="mt-2 font-body text-sm leading-relaxed text-[#B3BCB9] sm:text-base">
                   Four recurring formats where undergraduate members move from curiosity to real
                   engineering and design craft.
                 </p>
               </div>
 
-              <div className="divide-y divide-[#C8A46B]/20 border-t border-b border-[#C8A46B]/25">
+              <div className="divide-y divide-white/15 border-t border-b border-[#E2AA28]/30">
                 {ACTIVITY_TRACKS.map((track) => {
                   const isActive = activeTrackId === track.id;
                   return (
@@ -323,40 +321,35 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                       type="button"
                       onClick={() => setActiveTrackId(track.id)}
                       onMouseEnter={() => setActiveTrackId(track.id)}
-                      className={`group flex w-full flex-col py-5 text-left transition-colors cursor-pointer ${
-                        isActive ? 'bg-[#102A30]/35 px-4' : 'px-2 hover:bg-[#0D1519]/70'
-                      }`}
+                      data-active={isActive}
+                      className="card-invert group flex w-full flex-col px-4 py-5 text-left cursor-pointer"
                     >
                       <div className="flex w-full items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                          <span
-                            className={`font-condensed text-sm font-bold tracking-[0.2em] ${
-                              isActive ? 'text-[#E1C38D]' : 'text-[#C8A46B]/65'
-                            }`}
-                          >
+                          <span className="invert-accent font-condensed text-sm font-bold tracking-[0.2em] text-[#E2AA28]">
                             {track.index}
                           </span>
                           <div>
-                            <p className="font-condensed text-[10px] font-semibold uppercase tracking-[0.22em] text-[#65B9B3]">
+                            <p className="invert-muted font-condensed text-[11px] font-semibold uppercase tracking-[0.18em] text-[#65B9B3]">
                               {track.subtitle}
                             </p>
-                            <h3 className="font-display text-lg font-bold uppercase tracking-[0.04em] text-[#EAE3D6]">
+                            <h3 className="invert-title font-condensed text-xl font-bold uppercase tracking-[0.04em] text-[#FFFFFF]">
                               {track.title}
                             </h3>
                           </div>
                         </div>
                         <ArrowRight
-                          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          className={`invert-accent h-4 w-4 shrink-0 transition-transform duration-200 ${
                             isActive
-                              ? 'translate-x-1 text-[#E1C38D]'
-                              : 'text-[#C8A46B]/50 group-hover:translate-x-1'
+                              ? 'translate-x-1 text-[#080B0C]'
+                              : 'text-[#E2AA28]/70 group-hover:translate-x-1'
                           }`}
                           aria-hidden="true"
                         />
                       </div>
 
                       {isActive && (
-                        <p className="mt-3 pl-8 text-sm leading-relaxed text-[#EAE3D6]/85">
+                        <p className="invert-muted mt-3 pl-8 font-body text-sm leading-relaxed text-[#364146]">
                           {track.description}
                         </p>
                       )}
@@ -385,7 +378,7 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
           onClick={() => setActiveItem(null)}
         >
           <div
-            className="panel-bevel relative w-full max-w-2xl overflow-hidden border border-[#C8A46B]/45 bg-[#0D1519]"
+            className="panel-bevel relative w-full max-w-2xl overflow-hidden border border-[#E2AA28]/50 bg-[#0D1519]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-[16/9] overflow-hidden bg-[#080B0C]">
@@ -399,16 +392,16 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                 type="button"
                 onClick={() => setActiveItem(null)}
                 aria-label="Close dispatch"
-                className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center border border-[#C8A46B]/45 bg-[#080B0C]/85 text-[#EAE3D6] hover:border-[#E1C38D] hover:text-[#E1C38D] cursor-pointer"
+                className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center border border-[#E2AA28]/50 bg-[#080B0C]/85 text-[#F2EDE4] hover:bg-[#F7F4EE] hover:text-[#080B0C] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="space-y-4 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-3 font-condensed text-xs font-semibold uppercase tracking-[0.2em]">
-                <span className="text-[#E1C38D]">{activeItem.category}</span>
-                <span className="text-[#C8A46B]/40" aria-hidden="true">
+              <div className="flex flex-wrap items-center gap-3 font-condensed text-xs font-bold uppercase tracking-[0.18em]">
+                <span className="text-[#E2AA28]">{activeItem.category}</span>
+                <span className="text-white/30" aria-hidden="true">
                   •
                 </span>
                 <span className="text-[#65B9B3]">
@@ -417,11 +410,11 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
               </div>
               <h3
                 id="dispatch-modal-title"
-                className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-[#EAE3D6]"
+                className="font-condensed text-3xl font-bold uppercase tracking-[0.03em] text-[#FFFFFF]"
               >
                 {activeItem.title}
               </h3>
-              <p className="text-base leading-relaxed text-[#EAE3D6]/90">
+              <p className="font-body text-base leading-relaxed text-[#F2EDE4]/90">
                 {activeItem.fullDetail}
               </p>
             </div>
@@ -439,14 +432,14 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
           onClick={() => setLightboxPhoto(null)}
         >
           <div
-            className="panel-bevel relative w-full max-w-3xl overflow-hidden border border-[#C8A46B]/50 bg-[#0D1519]"
+            className="panel-bevel relative w-full max-w-3xl overflow-hidden border border-[#E2AA28]/55 bg-[#0D1519]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxPhoto(null)}
               aria-label="Close photo preview"
-              className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center border border-[#C8A46B]/50 bg-[#080B0C]/85 text-[#EAE3D6] hover:text-[#E1C38D] cursor-pointer"
+              className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center border border-[#E2AA28]/50 bg-[#080B0C]/85 text-[#F2EDE4] hover:bg-[#F7F4EE] hover:text-[#080B0C] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -457,17 +450,17 @@ export function CrewAndCommunitySection({ onOpenJoinModal }: CrewAndCommunitySec
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <div className="border-t border-[#C8A46B]/20 p-5 sm:p-6">
-              <p className="font-condensed text-[11px] font-semibold uppercase tracking-[0.24em] text-[#65B9B3]">
+            <div className="border-t border-white/15 p-5 sm:p-6">
+              <p className="font-condensed text-[11px] font-bold uppercase tracking-[0.22em] text-[#65B9B3]">
                 OFFICIAL INNOTECH ARCHIVE PHOTOGRAPH
               </p>
               <h3
                 id="lightbox-title"
-                className="mt-1 font-display text-xl font-bold uppercase text-[#EAE3D6]"
+                className="mt-1 font-condensed text-2xl font-bold uppercase text-[#FFFFFF]"
               >
                 {lightboxPhoto.title}
               </h3>
-              <p className="mt-1.5 text-sm text-[#A6AFAD]">{lightboxPhoto.caption}</p>
+              <p className="mt-1.5 font-body text-sm text-[#B3BCB9]">{lightboxPhoto.caption}</p>
             </div>
           </div>
         </div>

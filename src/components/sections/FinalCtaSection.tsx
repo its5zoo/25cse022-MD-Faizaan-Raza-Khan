@@ -16,68 +16,70 @@ export function FinalCtaSection({ onOpenJoinModal }: FinalCtaSectionProps) {
       {/* Navigator's FAQ Compendium */}
       <section
         id="resources"
-        className="relative bg-[#0A1114] py-20 lg:py-24 border-t border-[#C8A46B]/18"
+        className="relative bg-[#0A1114] py-20 lg:py-24 border-t border-[#E2AA28]/18"
       >
-        <div className="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-5 lg:px-8">
           <div className="reveal-block grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 space-y-4">
               <CompassDivider label="COMPENDIUM" className="max-w-[200px]" />
               <h2
-                className="font-display font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#EAE3D6]"
-                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+                className="font-condensed font-bold uppercase leading-[1.02] tracking-[0.04em] text-[#FFFFFF]"
+                style={{ fontSize: 'clamp(2rem, 3.4vw, 3rem)' }}
               >
                 NAVIGATOR&apos;S <br />
-                <span className="text-[#E1C38D]">FAQ.</span>
+                <span className="text-[#E2AA28]">FAQ.</span>
               </h2>
-              <p className="text-sm leading-relaxed text-[#A6AFAD] sm:text-base">
+              <p className="font-body text-sm leading-relaxed text-[#B3BCB9] sm:text-base">
                 Key answers on Innotech Club, the four technical territories, and the UI Pirates
                 frontend prototype scope.
               </p>
             </div>
 
-            <div className="lg:col-span-8 border border-[#C8A46B]/25 bg-[#0D1519]/90 p-6 sm:p-8">
-              <div className="divide-y divide-[#C8A46B]/15">
-                {FAQ_ITEMS.map((item) => {
-                  const isOpen = openFaqId === item.id;
-                  return (
-                    <div key={item.id} className="py-4 first:pt-0 last:pb-0">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
-                        className="flex w-full items-center justify-between gap-4 py-1.5 text-left cursor-pointer"
-                      >
-                        <span className="font-display text-base font-semibold tracking-[0.03em] text-[#EAE3D6] sm:text-lg">
-                          {item.question}
-                        </span>
-                        <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#C8A46B] transition-transform duration-300 ${
-                            isOpen ? 'rotate-180 text-[#E1C38D]' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                      {isOpen && (
-                        <p className="mt-2 pr-8 text-sm leading-relaxed text-[#A6AFAD] sm:text-base">
-                          {item.answer}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="lg:col-span-8 space-y-3">
+              {FAQ_ITEMS.map((item) => {
+                const isOpen = openFaqId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    data-active={isOpen}
+                    className="card-invert border border-[#E2AA28]/25 p-5 sm:p-6"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
+                      className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="invert-title font-condensed text-lg font-bold uppercase tracking-[0.04em] text-[#FFFFFF] sm:text-xl">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`invert-accent h-5 w-5 shrink-0 text-[#E2AA28] transition-transform duration-300 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <p className="invert-muted mt-3 pr-8 font-body text-sm leading-relaxed text-[#364146] sm:text-base">
+                        {item.answer}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* Final Cinematic Horizon CTA */}
-      <section className="relative overflow-hidden bg-[#080B0C] py-24 lg:py-36 border-t border-[#C8A46B]/20">
-        <div className="absolute inset-0 z-0">
+      <section className="relative overflow-hidden bg-[#080B0C] py-24 lg:py-36 border-t border-[#E2AA28]/22">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/assets/images/generated/final-cta-horizon.webp"
             alt="Lone sailing ship approaching a golden sunrise horizon over calm midnight waters"
-            className="h-full w-full object-cover object-center"
+            className="parallax-media h-full w-full object-cover object-center"
             loading="lazy"
           />
           <div
@@ -96,26 +98,26 @@ export function FinalCtaSection({ onOpenJoinModal }: FinalCtaSectionProps) {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1360px] px-5 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-5 lg:px-8">
           <div className="reveal-block max-w-2xl">
-            <p className="mb-3 font-condensed text-xs font-bold uppercase tracking-[0.28em] text-[#C8A46B]">
+            <p className="mb-3 font-condensed text-xs font-bold uppercase tracking-[0.26em] text-[#E2AA28]">
               SET SAIL WITH INNOTECH
             </p>
 
             <h2
-              className="font-display font-bold uppercase leading-[1.06] tracking-[0.04em] text-[#EAE3D6]"
-              style={{ fontSize: 'clamp(2.25rem, 4.8vw, 4rem)' }}
+              className="font-condensed font-bold uppercase leading-[1.0] tracking-[0.03em] text-[#FFFFFF]"
+              style={{ fontSize: 'clamp(2.5rem, 5vw, 4.4rem)' }}
             >
               YOUR NEXT ADVENTURE <br />
-              <span className="text-[#E1C38D]">STARTS HERE.</span>
+              <span className="text-[#E2AA28]">STARTS HERE.</span>
             </h2>
 
             <div
-              className="my-6 h-px w-28 bg-gradient-to-r from-[#C8A46B] to-transparent"
+              className="draw-rule my-6 h-[2px] w-28 bg-gradient-to-r from-[#E2AA28] to-transparent"
               aria-hidden="true"
             />
 
-            <p className="max-w-xl text-base leading-relaxed text-[#EAE3D6]/90 sm:text-lg">
+            <p className="max-w-xl font-body text-base leading-relaxed text-[#F2EDE4]/90 sm:text-lg">
               Discover new skills, explore bold ideas, and build the future alongside a community
               of curious creators across the CSE Department and AVYAKT 5.0.
             </p>

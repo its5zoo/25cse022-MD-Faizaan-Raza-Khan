@@ -6,29 +6,31 @@
   --color-surface: #0d1519;
   --color-surface-elevated: #121f25;
 
-  /* Precious Brass & Typography */
-  --color-gold: #c8a46b;
-  --color-gold-highlight: #e1c38d;
-  --color-gold-dim: rgba(200, 164, 107, 0.28);
-  --color-ivory: #eae3d6;
-  --color-silver: #a6afad;
+  /* Weathered Gold, Parchment White & Typography */
+  --color-gold: #e2aa28;
+  --color-gold-antique: #c8a46b;
+  --color-gold-highlight: #f3c652;
+  --color-gold-dim: rgba(226, 170, 40, 0.28);
+  --color-ivory: #f2ede4;
+  --color-parchment-white: #f7f4ee;
+  --color-silver: #b3bcb9;
   --color-tech-teal: #65b9b3;
 
   /* Hairline Borders */
-  --border-subtle: rgba(200, 164, 107, 0.18);
-  --border-strong: rgba(200, 164, 107, 0.48);
-  --border-slate: rgba(166, 175, 173, 0.14);
+  --border-subtle: rgba(200, 164, 107, 0.2);
+  --border-strong: rgba(226, 170, 40, 0.55);
+  --border-slate: rgba(179, 188, 185, 0.14);
 
-  /* Typography Families (max 3 primary families) */
+  /* Typography Families (3 primary families matching AAA reference) */
   --font-display: 'Cinzel', Georgia, serif;
-  --font-condensed: 'Barlow Condensed', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-condensed: 'Oswald', system-ui, sans-serif;
+  --font-body: 'Lora', Georgia, serif;
 
   /* Motion Curves */
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layout */
-  --container-max: 1360px;
-  --header-height: 76px;
+  --container-max: 1380px;
+  --header-height: 74px;
 }
