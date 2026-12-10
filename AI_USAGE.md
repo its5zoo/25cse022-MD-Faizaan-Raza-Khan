@@ -49,9 +49,14 @@
 > *Refinement:* Converted generated JPEGs to compressed `.webp` assets (`1344×756`), layered directional dark CSS vignettes (`90deg` + `180deg`) in `HeroSection` and `FinalCtaSection` to guarantee WCAG text contrast over imagery.
 
 ### Prompt 2 — Authentic Club Photography Integration
-> *Problem Identified:* Official recruitment and seminar photographs in `Innotech recrument 2026.zip` contained a bottom GPS Map Camera sticker overlay (~22% of frame height).
+> *Problem Identified:* Official recruitment and seminar photographs in `Innotech recrument 2026.zip` contained a bottom GPS Map Camera sticker overlay (~22% of frame height) and extra ceiling space that shifted faces downward in `16:10` cards.
 >
-> *Refinement:* Preserved the original JPEGs untouched and applied a clean CSS framing utility (`.club-photo-crop` with `object-position: 50% 16%` and `scale(1.24)`) inside `CrewFeedSection`, `CommunitySection`, and `ActivitiesSection` so subjects and projector content appear clean and editorial without clipping faces or displaying distracting map overlays.
+> *Refinement:* Preserved the original JPEGs and generated clean, subject-centered `.webp` crops (`public/assets/images/club/clean-club-*.webp`) so every mentor, student, laptop, and projector quiz appears clearly inside `CrewAndCommunitySection`.
 
 ### Prompt 3 — Interactive Territory Explorer & Frontend Demo Transparency
-> *Refinement:* Built keyboard-accessible territory tabs + a modal dossier (`DomainModal.tsx` with `Escape` close and `ArrowLeft`/`ArrowRight` cycling), a filterable + swipeable `CrewFeedSection` carousel, an interactive 4-stage nautical `RoadmapSection`, an FAQ accordion, and a clearly labeled frontend-only `JoinCrewModal` with client-side validation (no fake backend submission claims).
+> *Refinement:* Built keyboard-accessible territory tabs + a modal dossier (`DomainModal.tsx` with `Escape` close and `ArrowLeft`/`ArrowRight` cycling), a filterable + swipeable dispatch carousel, an interactive 4-stage nautical expedition path, an FAQ accordion, and a clearly labeled frontend-only `JoinCrewModal` with client-side validation (no fake backend submission claims).
+
+### Prompt 4 — Hero Cinematic Background Video & INNOTECH Identity
+> *Asset & Source:* Participant-supplied animated maritime key art WebM (`https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/5WG1pexP19mMXzIXCA2fzV/41547c2063b300a7098dee32eee4e7fd/Y3s3_Animatedkeyart_2k.webm`, 6.77 MB, 2K WebM) paired with the local `hero-odyssey.webp` poster fallback. Note: Replace with open-licensed or original footage before any public club production deployment.
+>
+> *Refinement:* Centered `INNOTECH` as the dominant `Cinzel` display headline (`clamp(3.15rem, 8.6vw, 7.25rem)`) above `CHART THE CODE. CONQUER THE UNKNOWN.`, added directional dark contrast overlays preserving the ship's sails and ocean waves, added an accessible Play/Pause toggle, `IntersectionObserver` viewport pause, and `prefers-reduced-motion` poster fallback.

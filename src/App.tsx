@@ -39,7 +39,7 @@ function App() {
       <Header onOpenJoinModal={() => setJoinModalOpen(true)} />
 
       <main>
-        <HeroSection />
+        <HeroSection onOpenJoinModal={() => setJoinModalOpen(true)} />
         <AboutSection />
         <DomainsSection onExploreDomain={(domain) => setSelectedDomain(domain)} />
         <CrewAndCommunitySection onOpenJoinModal={() => setJoinModalOpen(true)} />

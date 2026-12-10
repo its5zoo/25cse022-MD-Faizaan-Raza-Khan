@@ -8,7 +8,7 @@
 
 ## Refined 7-Chapter Architecture
 1. **Global Sticky Header & Mobile Drawer (`src/components/layout/Header.tsx`):** Two-tier navigation with the official Innotech logo, active scrollspy underline, metallic-sweep `Join the Crew` CTA, and accessible mobile drawer.
-2. **Cinematic Hero (`src/components/sections/HeroSection.tsx`):** Full-viewport artwork (`hero-odyssey.webp`), cursor-responsive subtle parallax depth, ambient sea-mist & brass ember particles, engraved eyebrow typography, `Cinzel` fluid display headline (`CHART THE UNKNOWN.`), and dual beveled CTAs.
+2. **Cinematic Video Hero (`src/components/sections/HeroSection.tsx`):** Full-viewport HTML5 `<video>` background (`Y3s3_Animatedkeyart_2k.webm`) with `hero-odyssey.webp` poster fallback, accessible Play/Pause toggle, `IntersectionObserver` viewport pause, `prefers-reduced-motion` support, calibrated directional contrast overlays, `INNOTECH` display headline, `CHART THE CODE. CONQUER THE UNKNOWN.`, and dual beveled CTAs (`Explore the Nexus` / `Join the Crew`).
 3. **About Innotech & Voyage Path (`src/components/sections/AboutSection.tsx`):** Editorial spread with brass-framed atelier artwork, Mission & Vision pillars, and an integrated 4-stage interactive expedition route (*Discover → Learn → Build → Collaborate*).
 4. **Interactive Technical Domains (`src/components/sections/DomainsSection.tsx`, `src/components/ui/DomainModal.tsx`):** Rotating brass compass territory tabs, panoramic showcase stage with Prev/Next controls, and keyboard-accessible dossier modal (`Escape` close, `ArrowLeft`/`ArrowRight` cycling) for:
    - **The Code Harbor** — Web Development (`HTML`, `CSS`, `JavaScript`, `React`, `Responsive Design`)
