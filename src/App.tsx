@@ -1,122 +1,65 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useRef, useState } from 'react';
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
+import { AboutSection } from './components/sections/AboutSection';
+import { ActivitiesSection } from './components/sections/ActivitiesSection';
+import { CommunitySection } from './components/sections/CommunitySection';
+import { CrewFeedSection } from './components/sections/CrewFeedSection';
+import { DomainsSection } from './components/sections/DomainsSection';
+import { FinalCtaSection } from './components/sections/FinalCtaSection';
+import { HeroSection } from './components/sections/HeroSection';
+import { ResourcesSection } from './components/sections/ResourcesSection';
+import { RoadmapSection } from './components/sections/RoadmapSection';
+import { DomainModal } from './components/ui/DomainModal';
+import { JoinCrewModal } from './components/ui/JoinCrewModal';
+import { TECHNICAL_DOMAINS, type TechnicalDomain } from './data/innotechData';
+import { useCinematicMotion } from './hooks/useCinematicMotion';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [selectedDomain, setSelectedDomain] = useState<TechnicalDomain | null>(null);
+  const [joinModalOpen, setJoinModalOpen] = useState(false);
+
+  useCinematicMotion(rootRef);
+
+  const handleSelectDomainById = (domainId: string) => {
+    const found = TECHNICAL_DOMAINS.find((d) => d.id === domainId);
+    if (found) {
+      setSelectedDomain(found);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div ref={rootRef} className="min-h-screen bg-[#080B0C] text-[#EAE3D6]">
+      <Header onOpenJoinModal={() => setJoinModalOpen(true)} />
 
-      <div className="ticks"></div>
+      <main>
+        <HeroSection />
+        <RoadmapSection />
+        <AboutSection />
+        <CrewFeedSection />
+        <DomainsSection onExploreDomain={(domain) => setSelectedDomain(domain)} />
+        <CommunitySection onOpenJoinModal={() => setJoinModalOpen(true)} />
+        <ActivitiesSection />
+        <ResourcesSection onOpenJoinModal={() => setJoinModalOpen(true)} />
+        <FinalCtaSection onOpenJoinModal={() => setJoinModalOpen(true)} />
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Footer
+        onSelectDomain={handleSelectDomainById}
+        onOpenJoinModal={() => setJoinModalOpen(true)}
+      />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <DomainModal
+        domain={selectedDomain}
+        onClose={() => setSelectedDomain(null)}
+        onSelectDomain={(domain) => setSelectedDomain(domain)}
+        onJoinCrew={() => setJoinModalOpen(true)}
+      />
+
+      <JoinCrewModal isOpen={joinModalOpen} onClose={() => setJoinModalOpen(false)} />
+    </div>
+  );
 }
 
-export default App
+export default App;
