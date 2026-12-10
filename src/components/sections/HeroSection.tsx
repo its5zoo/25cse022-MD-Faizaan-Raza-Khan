@@ -140,30 +140,100 @@ export function HeroSection({ onOpenJoinModal }: HeroSectionProps) {
         className="relative z-10 mx-auto w-full max-w-[1380px] px-5 transition-transform duration-500 ease-out will-change-transform lg:px-8"
       >
         <div className="max-w-[540px]">
-          {/* Torn Weathered-Ink Plaque */}
-          <div className="hero-stagger hero-plaque-edge bg-[#050708]/92 px-7 py-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:px-10 sm:py-10">
-            <p className="font-condensed text-xs font-semibold uppercase tracking-[0.22em] text-[#E2AA28] sm:text-[13px]">
-              THE NEXT FRONTIER OF INNOVATION
-            </p>
-
-            <h1
-              className="mt-2 font-condensed font-bold uppercase leading-[0.94] tracking-[0.04em] text-[#FFFFFF]"
-              style={{ fontSize: 'clamp(3.2rem, 6.2vw, 5.25rem)' }}
+          {/* Torn Weathered Black Parchment Paper Plaque */}
+          <div className="hero-stagger relative px-8 py-9 sm:px-11 sm:py-11">
+            {/* Organic SVG Deckled Torn-Paper Backing + Paper Grain */}
+            <svg
+              className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+              viewBox="0 0 600 360"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              INNOTECH
-            </h1>
+              <defs>
+                <filter id="torn-parchment-edge" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.045"
+                    numOctaves="4"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="14"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+                <filter id="paper-fiber" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.72"
+                    numOctaves="3"
+                    seed="12"
+                    result="grain"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0.88  0 0 0 0 0.82  0 0 0 0 0.72  0 0 0 0.085 0"
+                  />
+                </filter>
+                <linearGradient id="dark-paper-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#0E0E0D" stopOpacity="0.95" />
+                  <stop offset="55%" stopColor="#070808" stopOpacity="0.93" />
+                  <stop offset="100%" stopColor="#12100C" stopOpacity="0.92" />
+                </linearGradient>
+              </defs>
 
-            <p
-              className="mt-2 font-condensed font-bold uppercase leading-[1.08] tracking-[0.06em] text-[#F2EDE4]"
-              style={{ fontSize: 'clamp(1.2rem, 2.1vw, 1.65rem)' }}
-            >
-              CHART THE CODE. CONQUER THE UNKNOWN.
-            </p>
+              {/* Main Torn Paper Sheet */}
+              <rect
+                x="10"
+                y="10"
+                width="580"
+                height="340"
+                rx="2"
+                fill="url(#dark-paper-grad)"
+                stroke="rgba(226,170,40,0.22)"
+                strokeWidth="1.5"
+                filter="url(#torn-parchment-edge)"
+              />
 
-            <p className="mt-4 font-body text-[15px] leading-relaxed text-[#E3DDD2] sm:text-base">
-              A crew of curious minds, fearless innovators, and passionate creators navigating the
-              future of technology.
-            </p>
+              {/* Paper Fiber Overlay */}
+              <rect
+                x="14"
+                y="14"
+                width="572"
+                height="332"
+                filter="url(#paper-fiber)"
+                opacity="0.9"
+              />
+            </svg>
+
+            <div className="relative z-10">
+              <p className="font-condensed text-xs font-semibold uppercase tracking-[0.22em] text-[#E2AA28] sm:text-[13px]">
+                THE NEXT FRONTIER OF INNOVATION
+              </p>
+
+              <h1
+                className="mt-2 font-condensed font-bold uppercase leading-[0.94] tracking-[0.04em] text-[#FFFFFF]"
+                style={{ fontSize: 'clamp(3.2rem, 6.2vw, 5.25rem)' }}
+              >
+                INNOTECH
+              </h1>
+
+              <p
+                className="mt-2 font-condensed font-bold uppercase leading-[1.08] tracking-[0.06em] text-[#F2EDE4]"
+                style={{ fontSize: 'clamp(1.2rem, 2.1vw, 1.65rem)' }}
+              >
+                CHART THE CODE. CONQUER THE UNKNOWN.
+              </p>
+
+              <p className="mt-4 font-body text-[15px] leading-relaxed text-[#E3DDD2] sm:text-base">
+                A crew of curious minds, fearless innovators, and passionate creators navigating the
+                future of technology.
+              </p>
+            </div>
           </div>
 
           {/* Stacked / Paired Vivid Gold Painted CTAs (Matching Reference Layout) */}
