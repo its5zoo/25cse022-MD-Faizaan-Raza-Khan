@@ -1,15 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { AboutSection } from './components/sections/AboutSection';
-import { ActivitiesSection } from './components/sections/ActivitiesSection';
-import { CommunitySection } from './components/sections/CommunitySection';
-import { CrewFeedSection } from './components/sections/CrewFeedSection';
+import { CrewAndCommunitySection } from './components/sections/CrewAndCommunitySection';
 import { DomainsSection } from './components/sections/DomainsSection';
 import { FinalCtaSection } from './components/sections/FinalCtaSection';
 import { HeroSection } from './components/sections/HeroSection';
-import { ResourcesSection } from './components/sections/ResourcesSection';
-import { RoadmapSection } from './components/sections/RoadmapSection';
 import { DomainModal } from './components/ui/DomainModal';
 import { JoinCrewModal } from './components/ui/JoinCrewModal';
 import { TECHNICAL_DOMAINS, type TechnicalDomain } from './data/innotechData';
@@ -21,6 +17,15 @@ function App() {
   const [joinModalOpen, setJoinModalOpen] = useState(false);
 
   useCinematicMotion(rootRef);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const el = document.getElementById(hash);
+    if (el) {
+      el.scrollIntoView({ behavior: 'auto' });
+    }
+  }, []);
 
   const handleSelectDomainById = (domainId: string) => {
     const found = TECHNICAL_DOMAINS.find((d) => d.id === domainId);
@@ -35,13 +40,9 @@ function App() {
 
       <main>
         <HeroSection />
-        <RoadmapSection />
         <AboutSection />
-        <CrewFeedSection />
         <DomainsSection onExploreDomain={(domain) => setSelectedDomain(domain)} />
-        <CommunitySection onOpenJoinModal={() => setJoinModalOpen(true)} />
-        <ActivitiesSection />
-        <ResourcesSection onOpenJoinModal={() => setJoinModalOpen(true)} />
+        <CrewAndCommunitySection onOpenJoinModal={() => setJoinModalOpen(true)} />
         <FinalCtaSection onOpenJoinModal={() => setJoinModalOpen(true)} />
       </main>
 

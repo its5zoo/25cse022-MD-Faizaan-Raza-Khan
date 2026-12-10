@@ -19,15 +19,14 @@ export function useCinematicMotion(containerRef: React.RefObject<HTMLElement | n
         clearProps: 'transform',
       });
 
-      // Scroll-triggered editorial section reveals (subtle lift, always stays legible)
+      // Scroll-triggered editorial section reveals (subtle weighted lift, always 100% legible)
       const blocks = gsap.utils.toArray<HTMLElement>('.reveal-block');
       blocks.forEach((block) => {
         gsap.from(block, {
-          y: 22,
-          opacity: 0.25,
+          y: 20,
           duration: 0.65,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: block,
             start: 'top 92%',

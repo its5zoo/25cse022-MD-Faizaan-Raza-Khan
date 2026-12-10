@@ -32,7 +32,6 @@ export interface CrewFeedItem {
     | 'Recruitment'
     | 'Technical Sessions'
     | 'Workshops'
-    | 'Hackathons'
     | 'Coding Challenges';
   statusBadge: string;
   dateLabel: string;
@@ -40,19 +39,23 @@ export interface CrewFeedItem {
   excerpt: string;
   image: string;
   imageAlt: string;
-  isClubPhoto?: boolean;
   fullDetail: string;
 }
 
-export interface ActivityPanel {
+export interface ActivityTrack {
   id: string;
   index: string;
   title: string;
   subtitle: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  isClubPhoto?: boolean;
+}
+
+export interface ClubPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
 }
 
 export interface FaqItem {
@@ -77,7 +80,7 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     nauticalCode: 'CHART I — ORIENTATION',
     coordinates: '19.0481° N, 83.8321° E',
     summary:
-      'Step aboard Innotech Club during orientation and recruitment to uncover which technical horizon sparks your curiosity.',
+      'Step aboard during club briefings and recruitment to uncover which technical horizon calls to you.',
     detail:
       'Every voyage starts by reading the stars. Meet peers across branches, attend introductory briefings, and explore all four foundational domains before choosing your first expedition.',
     outcomes: ['Orientation Briefing', 'Domain Exploration', 'Peer Introductions'],
@@ -89,9 +92,9 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     nauticalCode: 'CHART II — NAVIGATION',
     coordinates: '19.0494° N, 83.8340° E',
     summary:
-      'Sharpen core engineering, algorithmic, and design foundations through hands-on sessions and mentor-led deep dives.',
+      'Sharpen engineering, algorithmic, and design foundations through interactive sessions and mentor deep dives.',
     detail:
-      'Move beyond passive tutorials with interactive technical quizzes, structured workshops, and guided practice designed around real software and interface craft.',
+      'Move beyond passive lectures with live technical quizzes, structured hands-on workshops, and guided practice built around real software and interface craft.',
     outcomes: ['Hands-On Workshops', 'Interactive Tech Quizzes', 'Guided Practice'],
   },
   {
@@ -101,9 +104,9 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     nauticalCode: 'CHART III — SHIPYARD',
     coordinates: '19.0512° N, 83.8365° E',
     summary:
-      'Forge prototypes, full-stack interfaces, models, and competition entries under real sprint constraints.',
+      'Forge working web interfaces, intelligent models, and sprint prototypes under real creative constraints.',
     detail:
-      'Transform theory into working artifacts—from responsive frontends and AI prototypes to competitive coding challenges and rapid design sprints like UI Pirates.',
+      'Transform theory into living artifacts—from responsive frontends and ML experiments to timed coding challenges and rapid sprints like UI Pirates.',
     outcomes: ['Prototype Sprints', 'UI/UX & Code Craft', 'Portfolio Artifacts'],
   },
   {
@@ -133,7 +136,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
       'At The Code Harbor, builders master the structural craft of the open web—from semantic document foundations and fluid responsive layouts to component-driven React interfaces and accessible frontends.',
     image: '/assets/images/generated/domain-code-harbor.webp',
     imageAlt:
-      'The Code Harbor — an atmospheric maritime trading harbor with brass cranes and teal blueprint light lines',
+      'The Code Harbor — atmospheric maritime trading harbor with brass cranes and teal blueprint light lines',
     accentLabel: 'TERRITORY I • FRONTEND & SYSTEMS',
     coordinates: 'SECTOR 01 // HARBOR DOCKS',
     topics: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive Design'],
@@ -203,57 +206,54 @@ export const CREW_FEED_ITEMS: CrewFeedItem[] = [
   {
     id: 'recruitment-drive-2026',
     category: 'Recruitment',
-    statusBadge: 'Verified Club Photo',
+    statusBadge: 'Verified Club Archive',
     dateLabel: 'Innotech Recruitment 2026',
     title: 'Innotech Recruitment Interviews & Cohort Onboarding',
     excerpt:
-      'Prospective student builders met the Innotech panel at the Administrative Block for hands-on technical conversations and portfolio reviews.',
-    image: '/assets/images/club/club-interview-2.jpg',
+      'Prospective student builders met the Innotech panel at the Administrative Block for hands-on technical conversations.',
+    image: '/assets/images/club/clean-club-interview-2.webp',
     imageAlt: 'Innotech Club panel interviewing a prospective student member with laptops',
-    isClubPhoto: true,
     fullDetail:
       'Captured during the Innotech Recruitment 2026 sessions in Rayagada, candidates discussed their curiosity across Web Development, AI/ML, Design, and Competitive Programming directly with club reviewers.',
   },
   {
     id: 'ai-ml-quiz-session',
     category: 'Technical Sessions',
-    statusBadge: 'Verified Club Photo',
+    statusBadge: 'Verified Club Archive',
     dateLabel: 'Club Technical Session',
     title: 'Interactive AI/ML & Linear Regression Session',
     excerpt:
       'Students engaged in live projector-led technical quizzes covering foundational machine learning concepts and task selection.',
-    image: '/assets/images/club/club-quiz.jpg',
+    image: '/assets/images/club/clean-club-quiz.webp',
     imageAlt: 'Faculty mentor guiding students during an interactive machine learning quiz',
-    isClubPhoto: true,
     fullDetail:
       'During an interactive club session, mentors walked students through practical machine learning fundamentals—comparing regression and classification tasks with live audience participation.',
   },
   {
+    id: 'orientation-seminar',
+    category: 'Technical Sessions',
+    statusBadge: 'Verified Club Archive',
+    dateLabel: 'Club Briefing',
+    title: 'Community Orientation & Peer Dialogue',
+    excerpt:
+      'Students gathered in the seminar hall to exchange questions, explore upcoming technical tracks, and connect with mentors.',
+    image: '/assets/images/club/clean-club-qa.webp',
+    imageAlt: 'Students asking questions with a microphone during an Innotech seminar session',
+    fullDetail:
+      'An open Q&A briefing bringing first-year and senior students together to discuss project collaboration, learning tracks, and hands-on participation inside Innotech Club.',
+  },
+  {
     id: 'ui-pirates-avyakt',
-    category: 'Hackathons',
+    category: 'Workshops',
     statusBadge: 'AVYAKT 5.0 Competition',
     dateLabel: '10 Dec 2026 • Active Sprint',
     title: 'UI Pirates — Design the Innotech Nexus',
     excerpt:
       'A 60-minute individual UI/UX and AI-augmented prototyping sprint challenging undergraduates to chart a pirate-tech digital frontier.',
-    image: '/assets/images/generated/hero-odyssey.webp',
-    imageAlt: 'UI Pirates cinematic frigate sailing uncharted digital waters',
+    image: '/assets/images/generated/activities-workshop.webp',
+    imageAlt: 'Lantern-lit maritime naval shipyard workshop representing rapid UI prototyping',
     fullDetail:
       'Hosted by Innotech Club under AVYAKT 5.0 (CSE Department), UI Pirates challenges student designers and developers to combine art direction, AI workflows, and interactive craft into a cohesive web prototype.',
-  },
-  {
-    id: 'orientation-seminar',
-    category: 'Technical Sessions',
-    statusBadge: 'Verified Club Photo',
-    dateLabel: 'Club Briefing',
-    title: 'Community Orientation & Peer Dialogue',
-    excerpt:
-      'Students gathered in the seminar hall to exchange questions, explore upcoming technical tracks, and connect with mentors.',
-    image: '/assets/images/club/club-qa.jpg',
-    imageAlt: 'Students asking questions with a microphone during an Innotech seminar session',
-    isClubPhoto: true,
-    fullDetail:
-      'An open Q&A briefing bringing first-year and senior students together to discuss project collaboration, learning tracks, and hands-on participation inside Innotech Club.',
   },
   {
     id: 'harbor-web-workshop',
@@ -263,8 +263,8 @@ export const CREW_FEED_ITEMS: CrewFeedItem[] = [
     title: 'Responsive Interface & Design Systems Lab',
     excerpt:
       'Concept activity: Hands-on exploration of semantic layouts, typography scales, and accessible component craft.',
-    image: '/assets/images/generated/domain-code-harbor.webp',
-    imageAlt: 'Concept artwork representing The Code Harbor web workshop track',
+    image: '/assets/images/generated/roadmap-chart.webp',
+    imageAlt: 'Dark nautical brass cartography table representing system planning workshops',
     fullDetail:
       'Concept Activity — Illustrative club workshop format focused on building responsive layouts, structured CSS tokens, and clean React component hierarchies.',
   },
@@ -276,14 +276,14 @@ export const CREW_FEED_ITEMS: CrewFeedItem[] = [
     title: 'Algorithmic Gauntlet & Complexity Sprints',
     excerpt:
       'Concept activity: Timed problem-solving rounds focused on data structures, graph traversal, and clean optimization.',
-    image: '/assets/images/generated/domain-algorithm-fortress.webp',
-    imageAlt: 'Concept artwork representing The Algorithm Fortress coding challenge track',
+    image: '/assets/images/club/clean-club-audience.webp',
+    imageAlt: 'Students attentively participating in an Innotech technical session',
     fullDetail:
       'Concept Activity — Illustrative coding challenge format designed to sharpen algorithmic intuition and peer code-walkthrough habits.',
   },
 ];
 
-export const ACTIVITIES_PANELS: ActivityPanel[] = [
+export const ACTIVITY_TRACKS: ActivityTrack[] = [
   {
     id: 'workshops',
     index: '01',
@@ -291,40 +291,61 @@ export const ACTIVITIES_PANELS: ActivityPanel[] = [
     subtitle: 'CRAFT & FUNDAMENTALS',
     description:
       'Guided sessions bridging classroom theory with practical engineering across modern web stacks, AI tools, and visual design.',
-    image: '/assets/images/generated/activities-workshop.webp',
-    imageAlt: 'Lantern-lit maritime shipyard workshop with brass tools and optical lenses',
   },
   {
-    id: 'hackathons',
+    id: 'sprints',
     index: '02',
     title: 'Design & Build Sprints',
-    subtitle: 'AVYAKT 5.0 & PROTOTYPING',
+    subtitle: 'AVYAKT 5.0 • UI PIRATES',
     description:
-      'Focused timed challenges like UI Pirates where students ideate, prototype, and ship compelling interfaces under pressure.',
-    image: '/assets/images/generated/domain-creative-cove.webp',
-    imageAlt: 'Coastal artisan drafting sanctuary overlooking twilight waters',
+      'Focused timed challenges where students ideate, art-direct, and ship interactive interfaces under competition constraints.',
   },
   {
-    id: 'project-building',
+    id: 'projects',
     index: '03',
     title: 'Collaborative Projects',
     subtitle: 'CREW SHIPYARD',
     description:
-      'Cross-disciplinary student crews teaming up to turn rough sketches into functional prototypes and shared repositories.',
-    image: '/assets/images/club/club-briefing.jpg',
-    imageAlt: 'Mentor addressing students during an Innotech Club briefing session',
-    isClubPhoto: true,
+      'Cross-disciplinary student teams working side by side to turn concepts into working prototypes and shared repositories.',
   },
   {
-    id: 'coding-challenges',
+    id: 'challenges',
     index: '04',
     title: 'Coding & Logic Challenges',
     subtitle: 'PROBLEM-SOLVING ARENA',
     description:
-      'Interactive technical quizzes and algorithmic practice rounds that build sharp analytical reflexes and confidence.',
-    image: '/assets/images/club/club-audience.jpg',
-    imageAlt: 'Students attentively participating in an Innotech Club session',
-    isClubPhoto: true,
+      'Interactive projector quizzes and algorithmic practice rounds that sharpen analytical speed and engineering rigor.',
+  },
+];
+
+export const CLUB_GALLERY: ClubPhoto[] = [
+  {
+    id: 'briefing',
+    src: '/assets/images/club/clean-club-briefing.webp',
+    alt: 'Faculty mentor addressing undergraduate students during an Innotech briefing',
+    title: 'Mentorship & Orientation',
+    caption: 'Faculty and senior mentors introducing technical horizons to incoming students.',
+  },
+  {
+    id: 'interview-1',
+    src: '/assets/images/club/clean-club-interview-1.webp',
+    alt: 'Innotech Club panel speaking with a student during Recruitment 2026',
+    title: 'Recruitment Dialogue',
+    caption: 'One-on-one discussions focused on curiosity, foundations, and collaborative spirit.',
+  },
+  {
+    id: 'interview-3',
+    src: '/assets/images/club/clean-club-interview-3.webp',
+    alt: 'Innotech recruitment panelists listening to a student candidate',
+    title: 'Peer Review Panel',
+    caption: 'Exploring candidate interests across web, AI/ML, design, and coding.',
+  },
+  {
+    id: 'quiz',
+    src: '/assets/images/club/clean-club-quiz.webp',
+    alt: 'Interactive machine learning quiz on linear regression during a club session',
+    title: 'Interactive ML Quiz',
+    caption: 'Live projector-led session dissecting linear regression and real-world ML tasks.',
   },
 ];
 

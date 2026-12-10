@@ -43,9 +43,11 @@ export function Footer({ onSelectDomain, onOpenJoinModal }: FooterProps) {
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    className="text-sm text-[#A6AFAD] transition-colors duration-200 hover:text-[#E1C38D]"
+                    className="group inline-flex items-center gap-1.5 text-sm text-[#A6AFAD] transition-colors duration-200 hover:text-[#E1C38D]"
                   >
-                    {link.label}
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+                      {link.label}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -63,10 +65,12 @@ export function Footer({ onSelectDomain, onOpenJoinModal }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onSelectDomain(domain.id)}
-                    className="text-left text-sm text-[#A6AFAD] transition-colors duration-200 hover:text-[#E1C38D] cursor-pointer"
+                    className="group text-left text-sm text-[#A6AFAD] transition-colors duration-200 hover:text-[#E1C38D] cursor-pointer"
                   >
-                    {domain.officialName}{' '}
-                    <span className="text-xs text-[#65B9B3]/80">— {domain.territoryTitle}</span>
+                    <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
+                      {domain.officialName}{' '}
+                      <span className="text-xs text-[#65B9B3]/80">— {domain.territoryTitle}</span>
+                    </span>
                   </button>
                 </li>
               ))}
@@ -76,7 +80,7 @@ export function Footer({ onSelectDomain, onOpenJoinModal }: FooterProps) {
           {/* Community & Prototype Info Column */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-condensed text-xs font-bold uppercase tracking-[0.24em] text-[#C8A46B]">
-              Community & Brief
+              Community &amp; Brief
             </h3>
             <ul className="space-y-3 text-sm text-[#A6AFAD]">
               <li>
@@ -93,7 +97,7 @@ export function Footer({ onSelectDomain, onOpenJoinModal }: FooterProps) {
                   href="#resources"
                   className="transition-colors duration-200 hover:text-[#E1C38D]"
                 >
-                  Resources & FAQ
+                  Navigator&apos;s FAQ
                 </a>
               </li>
               <li>
@@ -128,10 +132,13 @@ export function Footer({ onSelectDomain, onOpenJoinModal }: FooterProps) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 self-start border border-[#C8A46B]/35 bg-[#0D1519] px-4 py-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A46B] transition-colors hover:border-[#E1C38D] hover:text-[#E1C38D] sm:self-auto cursor-pointer"
+            className="group inline-flex items-center gap-2 self-start border border-[#C8A46B]/35 bg-[#0D1519] px-4 py-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A46B] transition-colors hover:border-[#E1C38D] hover:text-[#E1C38D] sm:self-auto cursor-pointer"
           >
             Back to Top
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUp
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
